@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简乐 · 极简网易云播放器</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23f7f5f2'/%3E%3Cpath d='M12 5v9.55A3.5 3.5 0 1 0 14 17.5V9h4V5h-6z' fill='%23d43c33'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand" title="简乐">简<span class="brand-dot">·</span>乐</div>
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item" data-view="liked">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          我的喜欢
+        </button>
+        <button class="nav-item" data-view="search">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+          搜索
+        </button>
+        <button class="nav-item" data-view="recommend">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+          推荐
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="user-block" id="userBtn" aria-label="登录 / 账号">
+          <span class="avatar" id="avatarWrap">
+            <svg viewBox="0 0 24 24" class="icon" id="avatarPlaceholder"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5z"/></svg>
+            <img id="avatarImg" class="is-hidden" alt="">
+          </span>
+          <span class="user-meta">
+            <span class="user-name" id="userName">未登录</span>
+            <span class="user-sub" id="userSub">扫码连接网易云账号</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="view" id="view-liked" aria-labelledby="likedTitle">
+        <header class="view-head">
+          <h1 id="likedTitle">我的喜欢</h1>
+          <p class="view-sub" id="likedSub"></p>
+        </header>
+        <div class="list" id="likedList"></div>
+      </section>
+
+      <section class="view" id="view-search" aria-labelledby="searchTitle">
+        <header class="view-head">
+          <h1 id="searchTitle">搜索</h1>
+          <form class="search-form" id="searchForm" role="search">
+            <input type="search" id="searchInput" placeholder="搜索歌曲、歌手…" autocomplete="off" aria-label="搜索关键词">
+            <button type="submit" class="search-btn" aria-label="搜索">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+            </button>
+          </form>
+        </header>
+        <div class="list" id="searchList"></div>
+      </section>
+
+      <section class="view" id="view-recommend" aria-labelledby="recommendTitle">
+        <header class="view-head">
+          <h1 id="recommendTitle">推荐</h1>
+          <p class="view-sub" id="recommendSub"></p>
+        </header>
+        <div class="list" id="recommendList"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player" aria-label="播放器">
+    <button class="np-cover" id="npCoverBtn" aria-label="打开正在播放">
+      <img id="npCover" class="is-hidden" alt="">
+      <svg viewBox="0 0 24 24" class="icon cover-placeholder" id="npCoverPh"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+    </button>
+    <div class="np-meta">
+      <div class="np-name" id="npName">暂无播放</div>
+      <div class="np-artist" id="npArtist">选择一首歌曲开始</div>
+    </div>
+    <div class="controls">
+      <button class="ctl" id="prevBtn" aria-label="上一曲">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6l-8.5 6z"/></svg>
+      </button>
+      <button class="ctl ctl-play" id="playBtn" aria-label="播放 / 暂停">
+        <svg viewBox="0 0 24 24" class="icon" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+        <svg viewBox="0 0 24 24" class="icon is-hidden" id="pauseIcon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button class="ctl" id="nextBtn" aria-label="下一曲">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6v12z"/></svg>
+      </button>
+    </div>
+    <div class="progress-wrap">
+      <span class="time" id="curTime">0:00</span>
+      <button class="progress" id="progressBar" aria-label="进度条">
+        <span class="progress-fill" id="progressFill"></span>
+      </button>
+      <span class="time" id="durTime">0:00</span>
+    </div>
+    <div class="extra">
+      <button class="ctl" id="modeBtn" aria-label="播放模式" title="顺序播放">
+        <svg viewBox="0 0 24 24" class="icon" id="modeSeq"><path d="M4 4h16M4 12h16M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" class="icon is-hidden" id="modeOne"><path d="M7 7h10v3l4-4-4-4v3H5v2h2zm10 10H7v-3l-4 4 4 4v-3h12v-2h-2z"/></svg>
+        <svg viewBox="0 0 24 24" class="icon is-hidden" id="modeShuffle"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.06 1.06 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+      </button>
+      <button class="ctl" id="volBtn" aria-label="音量">
+        <svg viewBox="0 0 24 24" class="icon" id="volIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+      <input type="range" class="volume" id="volumeSlider" min="0" max="1" step="0.01" value="0.8" aria-label="音量调节">
+    </div>
+  </footer>
+
+  <div class="overlay" id="npOverlay" hidden>
+    <div class="np-panel" role="dialog" aria-modal="true" aria-label="正在播放">
+      <button class="overlay-close" id="npClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <div class="np-big">
+        <img id="npBigCover" class="is-hidden" alt="">
+        <div class="np-big-cover-ph" id="npBigCoverPh">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+        </div>
+      </div>
+      <div class="np-big-meta">
+        <div class="np-big-name" id="npBigName"></div>
+        <div class="np-big-artist" id="npBigArtist"></div>
+      </div>
+      <div class="lyrics" id="lyricsWrap" aria-label="歌词"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="qrOverlay" hidden>
+    <div class="qr-panel" role="dialog" aria-modal="true" aria-label="扫码登录">
+      <button class="overlay-close" id="qrClose" aria-label="关闭">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+      <h2 class="qr-title">扫码登录</h2>
+      <div class="qr-img-wrap">
+        <img id="qrImg" alt="网易云音乐登录二维码">
+      </div>
+      <p class="qr-status" id="qrStatus">正在获取二维码…</p>
+      <p class="qr-hint">打开网易云音乐 App，扫码并确认登录</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <audio id="audioEl" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
